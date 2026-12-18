@@ -63,12 +63,12 @@ A draft pull request can later be turned into a normal PR using the
 ["Ready for review"](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-stage-of-a-pull-request#marking-a-pull-request-as-ready-for-review)
 button.
 
-__Keep pull requests small and focused.__
+### Keep pull requests small and focused
 
 - Create one PR per feature, i.e. do not mix big unrelated code changes (e.g. add a new workflow file and add histograms in another workflow).
 - Keep in mind that the larger a PR is, the longer it takes to review it, especially when a new workflow is being added.
 
-__Give your pull request a short and meaningful title.__
+### Give your pull request a short and meaningful title
 
 - The title should be a brief summary of _what_ was changed and _where_.
   - To specify _where_, you can use a prefix with the name of the file or of the analysis or of the framework component.
@@ -78,7 +78,7 @@ __Give your pull request a short and meaningful title.__
 - Examples of too vague titles: "Test", "Fix bug", "Add new parameter", "Update cuts", "Improve code".
 - See [How to write a Git commit message](../gettingstarted/gitbasics.md#how-to-write-a-git-commit-message).
 
-__Do not duplicate pull requests.__
+### Do not duplicate pull requests
 
 - Duplicating a PR duplicates review efforts and usage of testing resources and it almost certainly does not solve your problem.
 - Use `git push` to update your PR. (Avoid `--force` if possible. See [Pull request review](#pull-request-review).)
@@ -90,7 +90,7 @@ Pull requests are tested with automatic continuous-integration (CI) checks which
 
 The CI checks evaluate:
 
-- Compilation: Verifies that the code compiles without problems on all supported platforms.
+- Compilation: Verifies that the code compiles without problems on the main supported platforms (AlmaLinux 9, macOS 26 ARM).
   - Compilation warnings are not tolerated in PRs.
 - Code formatting
   - [include formatter](../tools/README.md#fixing-include-format) +  [clang-format](https://clang.llvm.org/docs/ClangFormat.html) ("clang-format" check)
@@ -103,16 +103,20 @@ The CI checks evaluate:
   - Labeler: Assigns [labels](https://github.com/AliceO2Group/O2Physics/labels) to the PR based on which parts of the repository were modified.
   - Title prefix checker: Verifies that the title of the PR has a valid prefix with tags corresponding to the labels. If a valid prefix is not found, it is created.
 
-__Policy when dealing with code analysis checks__
+#### Policy on code analysis checks
 
-- It is agreed that the issues brought up by code analysis tools (linters) should be fixed on a best-effort basis.
-- However, for the purposes of merging, the linter checks are not mandatory.
-- The final decision on merging PRs is taken by the code owners.
+- Issues reported by code analysis tools (linters) should be fixed on a best-effort basis.
+- Errors reported by the linter checks do not block the PR merging.
+- The final decision on the PR merging is taken by the code owners.
 
 Checks flagged as "Required" must succeed before a PR can be merged.
 
-The compilation checks ("build/...") run only on PRs marked as ready for review (i.e. not on draft PRs).
-PRs from first-time contributors (who have not authored any commit in the repository yet) require an approval to start the compilation checks.
+The build checks run only on PRs marked as ready for review (i.e. not on draft PRs).
+
+PRs from first-time contributors (who have not authored any commit in the repository yet) are subject to stricter security constraints:
+
+- GitHub action approval via "[Approve workflows to run](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks)" is required to start the GitHub action checks.
+- PR approval is required to start the build checks.
 
 If a check fails, you can click on the name of the check to see more information about the errors in the log of the test.
 
